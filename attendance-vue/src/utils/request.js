@@ -3,7 +3,7 @@ import { ElMessage } from 'element-plus'; // 关键：引入ElMessage
 
 // 创建axios实例
 const request = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: '/api',                 // 使用相对路径（Vite dev proxy / Docker Nginx 会自动转发）
   timeout: 5000,
   headers: {
     'Content-Type': 'application/json;charset=utf-8'

@@ -35,6 +35,10 @@ nbdist/
 nbactions.xml
 nb-results/
 
+# === Logs ===
+logs/
+attendance/logs/
+
 # === OS ===
 .DS_Store
 Thumbs.db
