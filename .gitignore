@@ -1,0 +1,42 @@
+# === Java / Spring Boot ===
+attendance/target/
+*.class
+*.jar
+*.war
+*.log
+*.tmp
+
+# === Maven Wrapper ===
+attendance/.mvn/wrapper/maven-wrapper.jar
+
+# === Vue / Node.js ===
+attendance-vue/node_modules/
+attendance-vue/dist/
+attendance-vue/dev-dist/
+attendance-vue/*.local
+
+# === IDE ===
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.springBeans
+.sts4-cache
+.apt_generated
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+nbactions.xml
+nb-results/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
