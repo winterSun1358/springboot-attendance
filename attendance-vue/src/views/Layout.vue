@@ -74,7 +74,7 @@ const handleMenuSelect = (index) => {
       router.push('/checkin'); // 跳转到打卡管理页面
       break;
     case '3':
-      router.push('/leave')// 后续实现请假申请路由
+      router.push('/leave') // 跳转到请假申请页面
       break;
     case '4':
       router.push('/report');

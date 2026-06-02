@@ -2,7 +2,7 @@ package com.company.attendance.controller;
 
 import com.company.attendance.entity.CheckIn;
 import com.company.attendance.entity.CheckInType;
-import com.company.attendance.entity.User;          // ① 引入自己的 User
+import com.company.attendance.entity.User;
 import com.company.attendance.service.CheckInService;
 import com.company.attendance.service.UserService;
 import lombok.RequiredArgsConstructor;

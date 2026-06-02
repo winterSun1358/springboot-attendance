@@ -1,8 +1,10 @@
 <template>
+  <!-- 根组件：路由入口，所有页面基于 router-view 渲染 -->
   <router-view />
 </template>
 
 <script setup>
+// 根组件 — 仅提供路由出口，无需额外逻辑
 </script>
 
 <style>

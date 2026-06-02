@@ -14,14 +14,13 @@ public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    // 新增：判断用户名是否存在
+    /** 检查用户名是否已存在 */
     public boolean existsByUsername(String username) {
         return userRepository.existsByUsername(username);
     }
 
-    // ========== 新增根据用户名查询用户方法 ==========
+    /** 根据用户名查询用户 */
     public User findByUsername(String username) {
-        // 从数据库查询用户，若不存在则抛出异常
         return userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("用户不存在"));
     }

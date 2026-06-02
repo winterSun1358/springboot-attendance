@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/**
+ * 用户信息控制器
+ */
 @RestController
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
@@ -17,12 +20,14 @@ public class UserController {
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
 
+    /** 获取当前登录用户信息 */
     @GetMapping("/info")
     public User getUserInfo(Authentication auth) {
         String username = auth.getName();
         return (User) userService.loadUserByUsername(username);
     }
 
+    /** 修改密码（需验证原密码正确性） */
     @PutMapping("/password")
     public Map<String, String> changePassword(@RequestBody Map<String, String> params, Authentication auth) {
         String username = auth.getName();

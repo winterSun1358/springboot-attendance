@@ -17,7 +17,7 @@ import java.util.List;
 public class LeaveService {
 
     private final LeaveRepository leaveRepository;
-    private final UserRepository userRepository; // 新增：注入UserRepository（需确保项目中有该Bean）
+    private final UserRepository userRepository; // 关联查询用户信息用
 
 
     /* 提交请假申请 */
@@ -50,7 +50,7 @@ public class LeaveService {
         return leaveRepository.findByUserIdOrderByIdDesc(userId);
     }
 
-    /* 待审批列表（新增：关联查询申请人用户名） */
+    /* 待审批列表（关联查询申请人用户名） */
     public List<Leave> listPending() {
         // 1. 查询所有待审批申请
         List<Leave> pendingLeaves = leaveRepository.findByStatusOrderByIdDesc(LeaveStatus.PENDING);

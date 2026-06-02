@@ -26,7 +26,7 @@ public class JwtFilter extends OncePerRequestFilter {
     private final UserDetailsService userDetailsService;
 
     public JwtFilter(JwtUtil jwtUtil,
-                     @Lazy UserDetailsService userDetailsService) { // 延迟
+                     @Lazy UserDetailsService userDetailsService) { // 延迟注入，避免循环依赖
         this.jwtUtil = jwtUtil;
         this.userDetailsService = userDetailsService;
     }
@@ -43,7 +43,7 @@ public class JwtFilter extends OncePerRequestFilter {
                 String username = jwtUtil.getUsernameFromToken(token);
                 var authorities = jwtUtil.getRoleFromToken(token)
                         .stream()
-                        .map(r -> "ROLE_" + r)          // 关键：加前缀
+                        .map(r -> "ROLE_" + r)          // 拼接角色前缀，符合 Spring Security 规范
                         .map(SimpleGrantedAuthority::new)
                         .collect(Collectors.toList());
                 log.info("JWT 解析成功，用户：{}，角色：{}", username, authorities);

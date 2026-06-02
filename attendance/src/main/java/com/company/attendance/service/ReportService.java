@@ -30,7 +30,7 @@ public class ReportService {
     // 时间格式化器（HH:mm）
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    // 导出Excel（新增：返回当月总时长）
+    /** 导出个人打卡 Excel，返回字节流及当月总时长 */
     public Map<String, Object> exportCheckInExcel(Long userId, LocalDateTime start, LocalDateTime end) throws Exception {
         // 1. 限制结束日期不能超过今日
         LocalDateTime todayEnd = LocalDate.now().atTime(LocalTime.MAX);

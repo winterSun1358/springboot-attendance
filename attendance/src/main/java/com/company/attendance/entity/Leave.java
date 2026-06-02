@@ -17,12 +17,11 @@ public class Leave {
 
     @Column(nullable = false)
     private Long userId;
-    // ========== 新增：请假类型（持久化到数据库） ==========
-    @Column(nullable = false, length = 20) // 存储：PERSONAL/SICK/ANNUAL/OTHER
-    private String type;
-    // ========== 新增：申请人用户名（非持久化，查询时关联赋值） ==========
-    @Transient // 该字段不生成数据库列，仅用于返回前端
-    private String username;
+    @Column(nullable = false, length = 20)
+    private String type;                // 请假类型：PERSONAL（事假）/SICK（病假）/ANNUAL（年假）/OTHER（其他）
+
+    @Transient
+    private String username;            // 申请人用户名（非持久化，查询时关联赋值，仅返回前端）
 
     @Column(name = "start_time", nullable = false)
     private LocalDate start;

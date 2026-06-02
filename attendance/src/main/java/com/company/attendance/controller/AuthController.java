@@ -53,11 +53,11 @@ public class AuthController {
         String token = jwtUtil.generateToken(user.getUsername(), user.getRole());
         return ResponseEntity.ok(Map.of("token", token));
     }
-    // ========== 新增getUserInfo接口 ==========
-    @GetMapping("/getUserInfo")  // 方法级别路径，与前端请求匹配
-    public ResponseEntity<User> getUserInfo(@RequestParam String username) {  // 接收前端传递的username参数
-        User user = userService.findByUsername(username);  // 调用Service查询用户
-        return ResponseEntity.ok(user);  // 返回用户信息
+    /** 根据用户名获取用户信息（登录后调用） */
+    @GetMapping("/getUserInfo")
+    public ResponseEntity<User> getUserInfo(@RequestParam String username) {
+        User user = userService.findByUsername(username);
+        return ResponseEntity.ok(user);
     }
 
 
